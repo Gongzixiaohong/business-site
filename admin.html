@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光咖啡 · 门店后台</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="mark">拾</span>
+    <div><b>拾光咖啡</b><em>门店经营后台</em></div>
+  </div>
+  <nav class="side-nav">
+    <a class="active" href="#"><span class="ico">▤</span>经营概览</a>
+    <a href="#"><span class="ico">▦</span>订单管理</a>
+    <a href="#"><span class="ico">◈</span>商品与库存</a>
+    <a href="#"><span class="ico">◎</span>会员</a>
+    <a href="#"><span class="ico">◷</span>员工排班</a>
+    <a href="#"><span class="ico">⚙</span>设置</a>
+  </nav>
+  <div class="side-foot">
+    <div class="store-card">
+      <b>城南店</b>
+      <span>营业中 · 08:00–21:00</span>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>经营概览</h1>
+      <p class="sub">2026 年 12 月 3 日 · 周四</p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" id="rangeSeg">
+        <button class="on" data-days="7">近 7 天</button>
+        <button data-days="14">近 14 天</button>
+        <button data-days="30">近 30 天</button>
+      </div>
+      <input class="search" type="search" placeholder="搜索订单号 / 手机号">
+      <div class="avatar">玖</div>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <span class="kpi-label">今日营业额</span>
+      <b class="kpi-value">¥ 12,480</b>
+      <span class="delta up">▲ 8.2% 环比昨日</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">订单数</span>
+      <b class="kpi-value">216</b>
+      <span class="delta up">▲ 23 单</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">客单价</span>
+      <b class="kpi-value">¥ 57.8</b>
+      <span class="delta down">▼ 1.4%</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">翻台率</span>
+      <b class="kpi-value">3.4</b>
+      <span class="delta up">▲ 0.2</span>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>营业额趋势</h2>
+        <span class="legend"><i></i>营业额（元）</span>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>品类占比</h2></div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut">
+          <div class="donut-hole"><b>¥12,480</b><span>今日总额</span></div>
+        </div>
+        <ul class="donut-legend">
+          <li><i class="c1"></i>咖啡饮品 <b>52%</b></li>
+          <li><i class="c2"></i>烘焙轻食 <b>28%</b></li>
+          <li><i class="c3"></i>零售豆子 <b>13%</b></li>
+          <li><i class="c4"></i>其他 <b>7%</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>最新订单</h2>
+      <a class="link" href="#">查看全部 →</a>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>订单号</th><th>时间</th><th>商品</th><th>金额</th><th>支付方式</th><th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">SG20261203-0216</td><td>15:42</td><td>招牌拿铁 ×2、黄油可颂 ×1</td>
+            <td class="num">¥ 86.00</td><td>微信</td><td><span class="pill done">已完成</span></td>
+          </tr>
+          <tr>
+            <td class="mono">SG20261203-0215</td><td>15:38</td><td>埃塞手冲 ×1</td>
+            <td class="num">¥ 38.00</td><td>支付宝</td><td><span class="pill done">已完成</span></td>
+          </tr>
+          <tr>
+            <td class="mono">SG20261203-0214</td><td>15:31</td><td>冷萃 ×2、芝士蛋糕 ×2</td>
+            <td class="num">¥ 112.00</td><td>微信</td><td><span class="pill making">制作中</span></td>
+          </tr>
+          <tr>
+            <td class="mono">SG20261203-0213</td><td>15:26</td><td>拼配豆 250g ×1</td>
+            <td class="num">¥ 78.00</td><td>现金</td><td><span class="pill done">已完成</span></td>
+          </tr>
+          <tr>
+            <td class="mono">SG20261203-0212</td><td>15:19</td><td>招牌拿铁 ×1</td>
+            <td class="num">¥ 32.00</td><td>微信</td><td><span class="pill refund">已退款</span></td>
+          </tr>
+          <tr>
+            <td class="mono">SG20261203-0211</td><td>15:08</td><td>小包间预订 · 8 人</td>
+            <td class="num">¥ 320.00</td><td>微信</td><td><span class="pill wait">待确认</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot-note">演示用静态页面：数据为模拟数据，切换“近 7 / 14 / 30 天”可看到图表联动。</p>
+</main>
+
+<script>
+/* 图表：纯手写，不依赖任何图表库 */
+var DATA = {
+  7:  { labels: ['11/27','11/28','11/29','11/30','12/01','12/02','12/03'],
+        values: [9800, 11200, 14500, 16800, 10400, 11500, 12480] },
+  14: { labels: ['11/20','11/21','11/22','11/23','11/24','11/25','11/26','11/27','11/28','11/29','11/30','12/01','12/02','12/03'],
+        values: [8600, 9200, 12400, 15600, 13900, 9100, 8800, 9800, 11200, 14500, 16800, 10400, 11500, 12480] },
+  30: { labels: ['11/04','11/07','11/10','11/13','11/16','11/19','11/22','11/25','11/28','12/01','12/03'],
+        values: [7800, 8200, 9600, 11400, 12800, 10600, 12400, 13900, 11200, 10400, 12480] }
+};
+
+var chart = document.getElementById('chart');
+
+function render(days) {
+  var d = DATA[days];
+  var max = Math.max.apply(null, d.values) * 1.15;
+  chart.innerHTML = '';
+  d.values.forEach(function (v, i) {
+    var col = document.createElement('div');
+    col.className = 'bar-col';
+    var val = document.createElement('span');
+    val.className = 'bar-val';
+    val.textContent = (v / 1000).toFixed(1) + 'k';
+    var bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = '0px';
+    var lab = document.createElement('span');
+    lab.className = 'bar-label';
+    lab.textContent = d.labels[i];
+    col.appendChild(val); col.appendChild(bar); col.appendChild(lab);
+    chart.appendChild(col);
+    setTimeout(function () {
+      bar.style.height = Math.round(v / max * 100) + '%';
+    }, 40 + i * 55);
+  });
+}
+
+render(7);
+
+document.getElementById('rangeSeg').addEventListener('click', function (e) {
+  if (e.target.tagName !== 'BUTTON') return;
+  [].forEach.call(this.children, function (b) { b.classList.remove('on'); });
+  e.target.classList.add('on');
+  render(e.target.dataset.days);
+});
+</script>
+</body>
+</html>
